@@ -13,9 +13,11 @@ npm run preview   # serve the production build
 
 ## Editing content
 
-All text (intro, projects, experience, skills, coursework, honors, links) lives in
-`src/data/content.js`. Colors are the five `--*-bg / --*-fg / --*-ac` sets at the top of
-`src/index.css`.
+All text (bio, projects, experience, skills, education, coursework, honors, links) lives in
+`src/data/content.js`. Colors are the variables at the top of `src/index.css`.
+
+Each page has its own address: `/`, `/projects`, `/experience` and `/resume`.
+`vercel.json` sends those addresses to the app so they work on refresh.
 
 ## Files to add
 
@@ -35,19 +37,19 @@ Or from the command line: `npx vercel` (preview) and `npx vercel --prod` (produc
 
 ```
 src/
-  App.jsx                 page layout
+  App.jsx                 routes, page transitions, background
   data/content.js         all site copy
-  components/
-    Header.jsx            name + menu button, full-screen menu
-    ProgressBar.jsx       scroll progress bar
-    Hero.jsx              headline + photo
-    Intro.jsx
+  pages/
+    Home.jsx              photo, bio, links, skills, education
     Projects.jsx          center timeline, cards alternate sides
     Experience.jsx        experience & education timeline
-    Resume.jsx            skills / coursework / honors accordions
-    Contact.jsx
+    Resume.jsx            PDF link, coursework, honors
+  components/
+    Header.jsx            name + page links
+    Footer.jsx
     Timeline.jsx          shared timeline line, fill and dots
-    Reveal.jsx            fade-in wrapper and section heading
+    Reveal.jsx            fade-in wrapper and headings
+    BrandIcons.jsx        GitHub and LinkedIn icons
   hooks/
     useTimeline.js        sizes the line and drives the fill from scroll
     useMediaQuery.js

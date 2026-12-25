@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import Reveal, { EASE, SectionHeading, VIEWPORT } from './Reveal.jsx';
-import { Timeline, TimelineDot } from './Timeline.jsx';
+import Reveal, { EASE, SectionHeading, VIEWPORT } from '../components/Reveal.jsx';
+import { Timeline, TimelineDot } from '../components/Timeline.jsx';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import { profile, projects } from '../data/content.js';
 
@@ -28,15 +28,15 @@ function ProjectItem({ project, right, wide }) {
         {project.date}
       </motion.p>
       <motion.div
-        className="ptl-card"
+        className="ptl-card card"
         variants={{
           hidden: { opacity: 0, x: cardX },
           show: { opacity: 1, x: 0, transition: { duration: 0.9, ease: EASE } },
         }}
       >
-        <h3 className="text-2xl font-semibold tracking-tight">{project.title}</h3>
+        <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">{project.title}</h3>
         <p className="mt-1 text-sm font-medium ac">{project.stack}</p>
-        <div className="prose-serif mt-4">
+        <div className="prose mt-4">
           {project.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
         </div>
       </motion.div>
@@ -48,11 +48,10 @@ export default function Projects() {
   const wide = useMediaQuery('(min-width: 768px)');
 
   return (
-    <section id="projects" className="s-proj">
-      <div className="mx-auto max-w-5xl px-6 sm:px-10 py-28">
+    <section className="mx-auto max-w-5xl px-6 sm:px-10 pt-12 sm:pt-16">
         <div className="md:text-center">
           <SectionHeading center>My Projects</SectionHeading>
-          <Reveal as="p" delay={0.1} className="mt-5 font-serif italic text-xl muted">
+          <Reveal as="p" delay={0.1} className="mt-5 muted">
             A few things I've worked on recently.
           </Reveal>
         </div>
@@ -63,11 +62,10 @@ export default function Projects() {
           ))}
         </Timeline>
 
-        <Reveal as="p" className="mt-16 font-serif text-xl md:text-center">
+        <Reveal as="p" className="mt-16 muted md:text-center">
           More of my code is on{' '}
           <a className="u" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
         </Reveal>
-      </div>
     </section>
   );
 }

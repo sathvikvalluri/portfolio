@@ -1,11 +1,10 @@
-import Reveal, { SectionHeading } from './Reveal.jsx';
-import { Timeline, TimelineDot } from './Timeline.jsx';
+import Reveal, { SectionHeading } from '../components/Reveal.jsx';
+import { Timeline, TimelineDot } from '../components/Timeline.jsx';
 import { experience } from '../data/content.js';
 
 export default function Experience() {
   return (
-    <section id="experience" className="s-exp">
-      <div className="mx-auto max-w-5xl px-6 sm:px-10 py-28">
+    <section className="mx-auto max-w-5xl px-6 sm:px-10 pt-12 sm:pt-16">
         <SectionHeading>Experience &amp; Education</SectionHeading>
 
         <Timeline className="etl mt-16">
@@ -20,19 +19,18 @@ export default function Experience() {
               <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">{job.title}</h3>
               {job.subtitle && <p className="text-sm muted mt-0.5">{job.subtitle}</p>}
               {job.bullets && (
-                <ul className="list-serif">
+                <ul className="list">
                   {job.bullets.map((b) => <li key={b}>{b}</li>)}
                 </ul>
               )}
               {job.paragraphs && (
-                <div className="prose-serif mt-2">
+                <div className="prose mt-2">
                   {job.paragraphs.map((p) => <p key={p}>{p}</p>)}
                 </div>
               )}
             </Reveal>
           ))}
         </Timeline>
-      </div>
     </section>
   );
 }

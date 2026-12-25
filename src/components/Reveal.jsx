@@ -19,9 +19,10 @@ export default function Reveal({ as = 'div', delay = 0, children, ...rest }) {
   );
 }
 
-export function SectionHeading({ children, center = false, className = '' }) {
+export function SectionHeading({ children, center = false, small = false, className = '' }) {
+  const size = small ? 'text-xl sm:text-2xl' : 'text-3xl sm:text-4xl';
   return (
-    <Reveal as="h2" className={`text-3xl sm:text-4xl font-semibold tracking-tight ${className}`}>
+    <Reveal as={small ? 'h2' : 'h1'} className={`${size} font-semibold tracking-tight ${className}`}>
       {children}
       <span className={`rule${center ? ' md:mx-auto' : ''}`} />
     </Reveal>

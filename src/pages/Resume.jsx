@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import Reveal, { SectionHeading } from './Reveal.jsx';
+import Reveal, { SectionHeading } from '../components/Reveal.jsx';
 import { profile, resume } from '../data/content.js';
 
 function Accordion({ title, rows, defaultOpen = false }) {
@@ -18,7 +18,7 @@ function Accordion({ title, rows, defaultOpen = false }) {
           aria-controls={id}
           onClick={() => setOpen((o) => !o)}
         >
-          <span className="text-2xl font-semibold tracking-tight">{title}</span>
+          <span className="text-xl sm:text-2xl font-semibold tracking-tight">{title}</span>
           <motion.span className="ac shrink-0" animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.3 }}>
             <ChevronDown className="w-6 h-6" aria-hidden="true" />
           </motion.span>
@@ -35,10 +35,10 @@ function Accordion({ title, rows, defaultOpen = false }) {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: 'easeInOut' }}
           >
-            <div className="prose-serif pb-[1.8rem]">
+            <div className="prose pb-[1.6rem]">
               {rows.map((r) => (
                 <p key={r.text}>
-                  {r.label && <span className="font-sans font-semibold text-base">{r.label}: </span>}
+                  {r.label && <span className="font-semibold text-[var(--fg)]">{r.label}: </span>}
                   {r.text}
                 </p>
               ))}
@@ -52,15 +52,15 @@ function Accordion({ title, rows, defaultOpen = false }) {
 
 export default function Resume() {
   return (
-    <section id="resume" className="s-res">
-      <div className="mx-auto max-w-3xl px-6 sm:px-10 py-28">
+    <section className="mx-auto max-w-5xl px-6 sm:px-10 pt-12 sm:pt-16">
+      <div className="max-w-3xl">
         <SectionHeading>My Resume</SectionHeading>
-        <Reveal as="p" delay={0.1} className="mt-5 font-serif text-xl">
+        <Reveal as="p" delay={0.1} className="mt-5">
           <a className="u" href={profile.resumePdf} target="_blank" rel="noopener noreferrer">Download as PDF</a>
         </Reveal>
         <Reveal className="mt-12">
           {resume.map((section, i) => (
-            <Accordion key={section.title} title={section.title} rows={section.rows} defaultOpen={i === 0} />
+            <Accordion key={section.title} title={section.title} rows={section.rows} defaultOpen />
           ))}
         </Reveal>
       </div>

@@ -2,19 +2,14 @@
 
 export const profile = {
   name: 'Sathvik Valluri',
-  headline:
-    'Computer Engineering student at Purdue University, interested in software engineering, AI/ML, and data.',
+  bio: "Hi! I'm a Computer Engineering student at Purdue University, concentrating in software engineering and AI/ML. Through internships, research, and teaching, I've worked on backend systems, data, and AI tools.",
+  location: 'West Lafayette, Indiana',
+  graduation: 'Graduating May 2027',
   github: 'https://github.com/sathvikvalluri',
   linkedin: 'https://www.linkedin.com/in/sathvikvalluri',
   resumePdf: '/Resume-Sathvik-Valluri.pdf',
   photo: '/headshot.jpg',
 };
-
-export const intro = [
-  "I'm a Computer Engineering student at Purdue University, concentrating in Software Engineering and AI/ML, with a minor in Mathematics and certificates in Applications in Data Science and Entrepreneurship. I'm on track to graduate in May 2027.",
-  'This past summer I was a Data Engineer Intern at TD Bank, where I built an AI analytics platform that lets senior managers ask questions about workforce data in plain English. Before that, I spent a year as a Software Engineer Intern at Wabash National, working on an AI chatbot for customer support.',
-  "At Purdue, I'm a Lead Teaching Assistant helping students with data science in Python, and a backend and algorithm engineer with SEARCH, the Space & Earth Analogs Research Chapter, where I work on path planning and resource prediction for NASA's DUST lunar environment. I also spent a year as a research assistant contributing to the open-source matplot2tikz library.",
-];
 
 export const projects = [
   {
@@ -115,16 +110,22 @@ export const experience = [
   },
 ];
 
+export const skills = [
+  { label: 'Languages', text: 'Python, Java, C++, C, SQL, Swift, R, JavaScript, HTML/CSS, SystemVerilog' },
+  { label: 'Frameworks & tools', text: 'Flask, FastAPI, React, SwiftUI, pandas, scikit-learn, pytest, Git, Docker, Linux, Azure DevOps' },
+  { label: 'Cloud & AI', text: 'AWS (Lambda, API Gateway, DynamoDB), Azure (Cosmos DB), PostgreSQL, OpenAI API, RAG, LLM agents, LSTM' },
+  { label: 'Hardware', text: 'FPGA, Arduino, MATLAB, LTspice' },
+];
+
+export const education = [
+  { title: 'Purdue University', text: 'College of Engineering' },
+  { title: 'B.S. Computer Engineering', text: 'Class of 2027 · GPA 3.89 / 4.0' },
+  { title: 'Mathematics', text: 'Minor' },
+  { title: 'Data Science and Entrepreneurship', text: 'Certificates' },
+  { title: "Dean's List and Semester Honors", text: 'Every semester · Presidential Scholarship' },
+];
+
 export const resume = [
-  {
-    title: 'Skills',
-    rows: [
-      { label: 'Languages', text: 'Python, Java, C++, C, SQL, Swift, R, JavaScript, HTML/CSS, SystemVerilog' },
-      { label: 'Frameworks & tools', text: 'Flask, FastAPI, React, SwiftUI, pandas, scikit-learn, pytest, Git, Docker, Linux, Azure DevOps' },
-      { label: 'Cloud & AI', text: 'AWS (Lambda, API Gateway, DynamoDB), Azure (Cosmos DB), PostgreSQL, OpenAI API, RAG, LLM agents, LSTM' },
-      { label: 'Hardware', text: 'FPGA, Arduino, MATLAB, LTspice' },
-    ],
-  },
   {
     title: 'Coursework',
     rows: [
@@ -143,9 +144,8 @@ export const resume = [
 ];
 
 export const navLinks = [
-  { href: '#intro', label: 'Intro' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#resume', label: 'Resume' },
-  { href: '#contact', label: 'Contact' },
+  { to: '/', label: 'Home' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/resume', label: 'Resume' },
 ];
