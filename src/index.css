@@ -64,11 +64,17 @@ a.u:hover { color: var(--ac); }
 .pill-primary { background: var(--ac); border-color: var(--ac); color: #0b0d14; font-weight: 600; }
 .pill-primary:hover { background: #b6caff; }
 
+/* Purdue tile in the education card */
+.purdue-mark { width: 60px; height: 48px; border-radius: 12px; display: grid; place-items: center; padding: 9px 8px;
+  background: #1c1c1e; border: 1px solid rgba(207, 185, 145, .35); }
+.purdue-mark img { width: 100%; height: auto; }
+
 /* Photo: rounded square with a thin aurora-gradient border */
 .photo-frame { padding: 2px; border-radius: 28px; background: linear-gradient(135deg, var(--ac2), var(--ac) 55%, #8a6ee0); }
 .photo-frame img { border-radius: 26px; }
 
 .chip { display: inline-block; font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: #d4d4d8; }
+.chip-soft { border-radius: 10px; line-height: 1.35; }
 
 /* ============ Timelines ============ */
 .timeline { position: relative; }

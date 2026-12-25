@@ -1,5 +1,4 @@
-import { useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTimeline } from '../hooks/useTimeline.js';
 
 /** The vertical line plus its scroll-driven fill. Children are the timeline items. */
@@ -14,12 +13,7 @@ export function Timeline({ className = '', children }) {
   );
 }
 
-/** A dot that lights up once the fill line reaches it. */
+/** A dot on the line; the timeline lights it once the fill reaches it. */
 export function TimelineDot() {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const [on, setOn] = useState(false);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['center 60%', 'center 59%'] });
-  useMotionValueEvent(scrollYProgress, 'change', (v) => setOn(v > 0));
-  return <span ref={ref} className={`tl-dot${on || reduce ? ' on' : ''}`} aria-hidden="true" />;
+  return <span className="tl-dot" aria-hidden="true" />;
 }

@@ -34,8 +34,13 @@ export const projects = [
     date: 'Fall 2026',
     stack: 'Python · scikit-learn · Streamlit',
     paragraphs: [
-      'A random-forest model that predicts whether a room is occupied from CO₂, light, temperature, and humidity readings, compared against a rule-based baseline. To avoid test leakage, I used forward-in-time validation across nine models and locked the settings with checksums.',
+      'My project for ECE 57000 (Artificial Intelligence). RoomSense learns, room by room, whether someone is present from ordinary light, CO₂, sound, and motion sensors, then simulates what a lighting and ventilation control driven by it would do. It comes as a Streamlit app and a command-line report, and it only uses recorded data.',
+      'I locked every setting with data checksums before scoring, then tested it on 11 public rooms it had never seen. Compared with a light-level rule, it wasted less empty-room time in 8 of them and cut the minutes people were left in the dark by 64% across all rooms.',
     ],
+    link: {
+      href: 'https://www.davidinouye.com/course/ece57000-fall-2026/showcase/#p/sathvik-valluri-roomsense-occupancy-detection',
+      label: 'See it in the ECE 57000 project showcase',
+    },
   },
   {
     title: 'Maze-On-Chip',
@@ -100,12 +105,13 @@ export const experience = [
     ],
   },
   {
-    title: 'Purdue University, College of Engineering',
+    title: 'Purdue University',
+    subtitle: 'B.S. Computer Engineering · Elmore Family School of Electrical and Computer Engineering, College of Engineering',
     date: 'Aug 2023 – May 2027',
     place: 'West Lafayette, IN',
     paragraphs: [
-      'B.S. Computer Engineering, concentration in Software Engineering and AI/ML. Minor in Mathematics. Certificates in Applications in Data Science and Entrepreneurship.',
-      "GPA 3.89 / 4.0 · Dean's List and Semester Honors every semester · Presidential Scholarship",
+      'Concentrations in Software Engineering and in Artificial Intelligence and Machine Learning. Minor in Mathematics. Certificate in Applications in Data Science and Certificate in Entrepreneurship and Innovation.',
+      "GPA 3.89 / 4.0 · Dean's List and Semester Honors every semester · Presidential Scholarship Awardee",
     ],
   },
 ];
@@ -117,27 +123,49 @@ export const skills = [
   { label: 'Hardware', text: 'FPGA, Arduino, MATLAB, LTspice' },
 ];
 
-export const education = [
-  { title: 'Purdue University', text: 'College of Engineering' },
-  { title: 'B.S. Computer Engineering', text: 'Class of 2027 · GPA 3.89 / 4.0' },
-  { title: 'Mathematics', text: 'Minor' },
-  { title: 'Data Science and Entrepreneurship', text: 'Certificates' },
-  { title: "Dean's List and Semester Honors", text: 'Every semester · Presidential Scholarship' },
-];
+export const education = {
+  school: 'Purdue University',
+  degree: 'B.S. Computer Engineering',
+  dates: 'Aug 2023 – May 2027',
+  gpa: 'GPA 3.89 / 4.0',
+  details: [
+    { label: 'Concentrations', items: ['Software Engineering', 'Artificial Intelligence and Machine Learning'] },
+    { label: 'Minor', items: ['Mathematics'] },
+    { label: 'Certificates', items: ['Applications in Data Science', 'Entrepreneurship and Innovation'] },
+    { label: 'Honors', items: ["Dean's List & Semester Honors, every semester", 'Presidential Scholarship Awardee'] },
+  ],
+};
 
 export const resume = [
   {
     title: 'Coursework',
+    columns: true,
     rows: [
-      {
-        text: 'Artificial Intelligence (graduate) · Machine Learning (graduate, in progress) · Software Engineering · Object-Oriented Programming in C++ & Java · Data Structures · Computer Security · Advanced C Programming · Python for Data Science · Probabilistic Methods · Linear Algebra · Microprocessor Systems & Interfacing · Digital System Design · Signals and Systems · Discrete Math',
-      },
+      { label: 'ECE 50024', text: 'Machine Learning (graduate-level, in progress)' },
+      { label: 'ECE 57000', text: 'Artificial Intelligence (graduate-level)' },
+      { label: 'ECE 49595', text: 'Senior Design: Software I & II' },
+      { label: 'ECE 30861', text: 'Software Engineering' },
+      { label: 'ECE 30864', text: 'Software Engineering Tools' },
+      { label: 'ECE 30862', text: 'Object-Oriented Programming in C++ and Java' },
+      { label: 'ECE 36800', text: 'Data Structures' },
+      { label: 'ECE 40400', text: 'Introduction to Computer Security' },
+      { label: 'ECE 26400', text: 'Advanced C Programming' },
+      { label: 'CS 15900', text: 'C Programming' },
+      { label: 'ECE 20875', text: 'Python for Data Science' },
+      { label: 'ECE 30200', text: 'Probabilistic Methods in Electrical and Computer Engineering' },
+      { label: 'ECE 36900', text: 'Discrete Mathematics for Computer Engineering' },
+      { label: 'MA 26500', text: 'Linear Algebra' },
+      { label: 'ECE 36200', text: 'Microprocessor Systems and Interfacing' },
+      { label: 'ECE 27000', text: 'Introduction to Digital System Design' },
+      { label: 'ECE 30100', text: 'Signals and Systems' },
+      { label: 'ENTR 20000', text: 'Introduction to Entrepreneurship and Innovation' },
+      { label: 'ENTR 31000', text: 'Marketing and Management for New Ventures' },
     ],
   },
   {
     title: 'Honors & Certifications',
     rows: [
-      { text: "TD Innovation Challenge winner (among 100 participants) · Presidential Scholarship · Dean's List and Semester Honors, every semester" },
+      { text: "TD Innovation Challenge winner (among 100 participants) · Presidential Scholarship Awardee · Dean's List and Semester Honors, every semester" },
       { text: 'Google Data Analytics · Google Cybersecurity · Finite Element Analysis (Purdue) · CAD/3D Printing (Purdue)' },
     ],
   },

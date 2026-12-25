@@ -10,6 +10,15 @@ const links = [
   { label: 'Resume', href: profile.resumePdf, icon: <FileText className="w-4 h-4" aria-hidden="true" />, external: true },
 ];
 
+/** Purdue Motion P beside the school name. */
+function PurdueMark() {
+  return (
+    <span className="purdue-mark shrink-0">
+      <img src="/purdue-p.svg" alt="Purdue University logo" width="298" height="160" />
+    </span>
+  );
+}
+
 function CardTitle({ icon, children }) {
   return (
     <h2 className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
@@ -60,7 +69,7 @@ export default function Home() {
       </section>
 
       {/* Skills and education, each in its own card */}
-      <section className="grid gap-6 md:grid-cols-[1.5fr_1fr]">
+      <section className="grid gap-6 md:grid-cols-2">
         <Reveal className="card p-6 sm:p-7">
           <CardTitle icon={<Code className="w-5 h-5" aria-hidden="true" />}>Skills</CardTitle>
           <div className="mt-5 space-y-5">
@@ -77,14 +86,25 @@ export default function Home() {
 
         <Reveal delay={0.08} className="card p-6 sm:p-7">
           <CardTitle icon={<GraduationCap className="w-5 h-5" aria-hidden="true" />}>Education</CardTitle>
-          <ul className="mt-5 space-y-4">
-            {education.map((e) => (
-              <li key={e.title} className="border-l-2 border-[var(--line)] pl-4">
-                <span className="block font-medium">{e.title}</span>
-                <span className="block text-sm muted">{e.text}</span>
-              </li>
+          <div className="mt-5 flex items-center gap-4">
+            <PurdueMark />
+            <div>
+              <p className="font-semibold leading-tight">{education.school}</p>
+              <p className="mt-0.5 text-[0.95rem] text-[#d4d4d8]">{education.degree}</p>
+            </div>
+          </div>
+          <p className="mt-3 text-sm muted">{education.dates} · {education.gpa}</p>
+
+          <dl className="mt-5">
+            {education.details.map((d) => (
+              <div key={d.label} className="grid gap-2 py-3.5 border-t border-[var(--line)]">
+                <dt className="text-xs uppercase tracking-[0.12em] muted">{d.label}</dt>
+                <dd className="flex flex-wrap gap-2">
+                  {d.items.map((item) => <span key={item} className="chip chip-soft">{item}</span>)}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </Reveal>
       </section>
     </div>

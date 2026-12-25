@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import Reveal, { EASE, SectionHeading, VIEWPORT } from '../components/Reveal.jsx';
 import { Timeline, TimelineDot } from '../components/Timeline.jsx';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
@@ -39,6 +40,12 @@ function ProjectItem({ project, right, wide }) {
         <div className="prose mt-4">
           {project.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
         </div>
+        {project.link && (
+          <a className="mt-5 inline-flex items-center gap-1.5 text-sm ac hover:underline underline-offset-4" href={project.link.href} target="_blank" rel="noopener noreferrer">
+            {project.link.label}
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        )}
       </motion.div>
     </motion.article>
   );
