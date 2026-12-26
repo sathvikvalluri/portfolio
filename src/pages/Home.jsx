@@ -1,10 +1,10 @@
 import { Code, FileText, GraduationCap, Mail } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
 import { GithubIcon, LinkedinIcon } from '../components/BrandIcons.jsx';
-import { education, profile, skills } from '../data/content.js';
+import { education, openEmail, profile, skills } from '../data/content.js';
 
 const links = [
-  { label: 'Email', href: `mailto:${profile.email}`, icon: <Mail className="w-4 h-4" aria-hidden="true" />, primary: true },
+  { label: 'Email', href: '#email', onClick: openEmail, icon: <Mail className="w-4 h-4" aria-hidden="true" />, primary: true },
   { label: 'GitHub', href: profile.github, icon: <GithubIcon className="w-4 h-4" />, external: true },
   { label: 'LinkedIn', href: profile.linkedin, icon: <LinkedinIcon className="w-4 h-4" />, external: true },
   { label: 'Resume', href: profile.resumePdf, icon: <FileText className="w-4 h-4" aria-hidden="true" />, external: true },
@@ -51,6 +51,7 @@ export default function Home() {
               <a
                 key={l.label}
                 href={l.href}
+                onClick={l.onClick}
                 className={`pill${l.primary ? ' pill-primary' : ''}`}
                 {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >

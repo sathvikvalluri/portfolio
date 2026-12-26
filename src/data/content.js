@@ -8,8 +8,18 @@ export const profile = {
   github: 'https://github.com/sathvikvalluri',
   linkedin: 'https://www.linkedin.com/in/sathvikvalluri',
   resumePdf: '/Resume-Sathvik-Valluri.pdf',
+  // Kept in pieces so the address never appears as plain text in the page or its code;
+  // the Email links put it together only when clicked.
+  emailParts: ['sathvik.valluri', 'gmail', 'com'],
   photo: '/headshot.jpg',
 };
+
+/** Opens the visitor's mail app addressed to me. */
+export function openEmail(event) {
+  event?.preventDefault();
+  const [user, host, tld] = profile.emailParts;
+  window.location.href = `mailto:${user}@${host}.${tld}`;
+}
 
 export const projects = [
   {
