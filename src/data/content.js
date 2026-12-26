@@ -15,15 +15,21 @@ export const projects = [
   {
     title: 'SyncTrip',
     date: 'Fall 2026 – Present',
-    stack: 'Swift · SwiftUI · AWS Lambda · API Gateway · DynamoDB',
+    stack: 'Swift · SwiftUI · AWS Lambda · API Gateway · DynamoDB · Kotlin · Jetpack Compose',
     paragraphs: [
       'My senior design project, built with a team of four. SyncTrip is an iOS app for planning group trips, with a shared itinerary, role-based editing, and voting on proposed changes. The backend for trips and activities runs on Python AWS Lambda, API Gateway, and DynamoDB.',
+      'My team chose to build only the iOS app, so on my own I am building an Android version in Kotlin with Jetpack Compose. It talks to the same backend as the iOS app.',
+    ],
+    links: [
+      { href: 'https://github.com/wood297/SyncTrip', label: 'iOS app (team repo)', github: true },
+      { href: 'https://github.com/sathvikvalluri/SyncTrip-Android', label: 'Android app (my repo)', github: true },
     ],
   },
   {
     title: 'ReleaseGate',
     date: 'Fall 2026',
     stack: 'Python · FastAPI · SQLite · Docker',
+    links: [{ href: 'https://github.com/sanjayriram44/ReleaseGate', label: 'Code on GitHub', github: true }],
     paragraphs: [
       'A REST API that takes in CycloneDX software bills of materials, finds which releases are affected by a given CVE, and keeps track of EU Cyber Resilience Act reporting deadlines.',
       "I wrote over 190 unit, contract, and acceptance tests with pytest, kept the code under strict mypy typing and ruff linting, and built a test-runner service that checks any team's API against a shared OpenAPI contract. It's containerized with Docker.",
@@ -37,17 +43,32 @@ export const projects = [
       'My project for ECE 57000 (Artificial Intelligence). RoomSense learns, room by room, whether someone is present from ordinary light, CO₂, sound, and motion sensors, then simulates what a lighting and ventilation control driven by it would do. It comes as a Streamlit app and a command-line report, and it only uses recorded data.',
       'I locked every setting with data checksums before scoring, then tested it on 11 public rooms it had never seen. Compared with a light-level rule, it wasted less empty-room time in 8 of them and cut the minutes people were left in the dark by 64% across all rooms.',
     ],
-    link: {
-      href: 'https://www.davidinouye.com/course/ece57000-fall-2026/showcase/#p/sathvik-valluri-roomsense-occupancy-detection',
-      label: 'See it in the ECE 57000 project showcase',
-    },
+    links: [
+      {
+        href: 'https://www.davidinouye.com/course/ece57000-fall-2026/showcase/#p/sathvik-valluri-roomsense-occupancy-detection',
+        label: 'ECE 57000 project showcase',
+      },
+      { href: 'https://github.com/sathvikvalluri/roomsense', label: 'Code on GitHub', github: true },
+    ],
   },
   {
     title: 'Maze-On-Chip',
     date: 'November 2025',
-    stack: 'Embedded systems',
+    stack: 'C · RP2350 · SPI · PWM · ADC',
     paragraphs: [
-      'A maze game on a 2.2" LCD with analog joystick input, a PWM-driven buzzer, and SPI-based SD card storage. Mazes are generated with a recursive backtracking algorithm, so every maze is a perfect maze and the size can be configured. The game checks each move, tracks scores, and gives visual and audio feedback.',
+      'A handheld-style maze game for ECE 36200 (Microprocessor Systems and Interfacing), built with a team of four on a microcontroller and a 2.2" TFT screen. You steer through a randomly generated maze with a joystick, and your score is the number of moves it takes to reach the exit.',
+      'The screen is driven over SPI, the joystick is read through the ADC, and a PWM-driven buzzer beeps when you hit a wall and plays a tone when you win. Mazes are generated with recursive backtracking, so every maze is solvable and the size can be changed. High scores and preset mazes are saved to an SD card over SPI.',
+    ],
+    poster: { src: '/maze-on-chip-poster.webp', alt: 'Maze-on-Chip project poster for ECE 362, Team 78' },
+    links: [{ href: 'https://github.com/oskyperson/362_Project', label: 'Code on GitHub', github: true }],
+  },
+  {
+    title: 'Audio Equalizer',
+    date: 'November 2024',
+    stack: 'Analog circuits · Op-amps · Passive filters',
+    paragraphs: [
+      "Built for ECE 20007 (Electrical Engineering Fundamentals I Lab). The equalizer splits an audio signal into separate frequency bands, lets you adjust each band's volume, and merges them back into one output. A master volume control changes the overall level while keeping the bands in balance.",
+      "I used passive filters and op-amps, aiming for good signal strength and power efficiency while meeting the lab's performance requirements.",
     ],
   },
 ];
@@ -66,7 +87,8 @@ export const experience = [
     ],
   },
   {
-    title: 'Lead Teaching Assistant, Purdue ECE',
+    title: 'Lead Undergraduate Teaching Assistant, Purdue ECE',
+    subtitle: 'ECE 20875',
     date: 'Aug 2025 – Present',
     place: 'West Lafayette, IN',
     bullets: [
@@ -81,6 +103,7 @@ export const experience = [
     bullets: [
       'Merged pull requests into the open-source matplot2tikz library, resolving issues with complex matplotlib plots.',
       'Optimized core conversion code paths, improving the accuracy and reliability of LaTeX figure output.',
+      "Worked with Professor Makin's research team on an open-source library for publication-ready figures in LaTeX.",
     ],
   },
   {
@@ -93,6 +116,11 @@ export const experience = [
       'Predicted oxygen and fuel use with an LSTM model, plus backup mathematical models for safety.',
       'Integrated retrieval-augmented generation with a local LLM to give astronauts offline, mission-specific guidance.',
     ],
+    earlier: {
+      title: 'Researcher',
+      date: 'Aug 2023 – Aug 2024',
+      text: 'Helped write design specifications for a closed-loop habitat for astronaut training, and researched lunar communication and internet connectivity for the RASC-AL competition, including a proposed lunar navigation model of four GNSS satellites in elliptical frozen orbits.',
+    },
   },
   {
     title: 'Software Engineer Intern, Wabash National',
@@ -102,16 +130,51 @@ export const experience = [
       'Developed a customer-support AI chatbot with Flask, PostgreSQL, and the GPT API on Azure.',
       'Built Azure Cosmos DB retrieval pipelines that ground GPT responses in company data.',
       'Wrote automated tests for API endpoints and data storage.',
+      'Coordinated Agile sprints and presented weekly updates to stakeholders.',
+    ],
+  },
+];
+
+export const involvement = [
+  {
+    title: 'Chair of Website Development',
+    subtitle: 'Purdue ECE Student Society',
+    date: 'Jan 2025 – Present',
+    bullets: [
+      "Keep the society's website up to date with upcoming events, news, and announcements.",
+      'Build and deploy new site features in HTML.',
+      'Extended the site to the Indianapolis campus, so members at both locations can find campus-specific content.',
     ],
   },
   {
-    title: 'Purdue University',
-    subtitle: 'B.S. Computer Engineering · Elmore Family School of Electrical and Computer Engineering, College of Engineering',
-    date: 'Aug 2023 – May 2027',
+    title: 'Business Analyst',
+    subtitle: 'Consult Your Community, Purdue Chapter',
+    date: 'Jan – May 2025',
+    bullets: [
+      'Built a Wix website for the Monon Neighborhood Coalition to bring community resources and events into one place.',
+      'Created marketing materials and branding inspired by the historic Monon Railroad.',
+      'Developed outreach strategies to engage residents and promote local businesses.',
+    ],
+  },
+  {
+    title: 'Undergraduate Teaching Assistant, ENGR 131',
+    subtitle: 'Purdue College of Engineering',
+    date: 'Aug – Dec 2024',
     place: 'West Lafayette, IN',
-    paragraphs: [
-      'Concentrations in Software Engineering and in Artificial Intelligence and Machine Learning. Minor in Mathematics. Certificate in Applications in Data Science and Certificate in Entrepreneurship and Innovation.',
-      "GPA 3.89 / 4.0 · Dean's List and Semester Honors every semester · Presidential Scholarship Awardee",
+    bullets: [
+      'Helped students with Python programming and Excel functions.',
+      'Graded projects, assignments, and exams, and proctored exams.',
+      'Mentored students on choosing a field of study within engineering.',
+    ],
+  },
+  {
+    title: 'Boiler Gold Rush Team Leader',
+    subtitle: 'Purdue University',
+    date: 'Mar – Aug 2024',
+    place: 'West Lafayette, IN',
+    bullets: [
+      'Led a group of 16 new students through orientation, introducing them to campus facilities, traditions, and resources.',
+      'Helped coordinate student move-ins and the orientation check-in process.',
     ],
   },
 ];
@@ -132,7 +195,7 @@ export const education = {
     { label: 'Concentrations', items: ['Software Engineering', 'Artificial Intelligence and Machine Learning'] },
     { label: 'Minor', items: ['Mathematics'] },
     { label: 'Certificates', items: ['Applications in Data Science', 'Entrepreneurship and Innovation'] },
-    { label: 'Honors', items: ["Dean's List & Semester Honors, every semester", 'Presidential Scholarship Awardee'] },
+    { label: 'Honors', items: ["Dean's List & Semester Honors", 'Presidential Scholarship Awardee'] },
   ],
 };
 
@@ -162,13 +225,19 @@ export const resume = [
       { label: 'ENTR 31000', text: 'Marketing and Management for New Ventures' },
     ],
   },
-  {
-    title: 'Honors & Certifications',
-    rows: [
-      { text: "TD Innovation Challenge winner (among 100 participants) · Presidential Scholarship Awardee · Dean's List and Semester Honors, every semester" },
-      { text: 'Google Data Analytics · Google Cybersecurity · Finite Element Analysis (Purdue) · CAD/3D Printing (Purdue)' },
-    ],
-  },
+];
+
+export const honors = [
+  { name: 'TD Innovation Challenge winner', issuer: 'TD Bank · among 100 participants' },
+  { name: 'Presidential Scholarship Awardee', issuer: 'Purdue University' },
+  { name: "Dean's List & Semester Honors", issuer: 'Purdue University · every semester' },
+];
+
+export const certifications = [
+  { name: 'Google Data Analytics', issuer: 'Google' },
+  { name: 'Google Cybersecurity', issuer: 'Google' },
+  { name: 'Finite Element Analysis', issuer: 'Purdue University' },
+  { name: 'CAD/3D Printing', issuer: 'Purdue University' },
 ];
 
 export const navLinks = [

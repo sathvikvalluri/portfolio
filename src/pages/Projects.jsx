@@ -1,9 +1,29 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import Reveal, { EASE, SectionHeading, VIEWPORT } from '../components/Reveal.jsx';
 import { Timeline, TimelineDot } from '../components/Timeline.jsx';
+import { GithubIcon } from '../components/BrandIcons.jsx';
+import Lightbox from '../components/Lightbox.jsx';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import { profile, projects } from '../data/content.js';
+
+/** A clickable poster preview that opens the full poster in a lightbox. */
+function Poster({ poster }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="poster-thumb mt-5" onClick={() => setOpen(true)} aria-label="View the project poster">
+        <img src={poster.src} alt="" loading="lazy" width="1283" height="909" />
+        <span className="poster-hint">
+          <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+          View poster
+        </span>
+      </button>
+      <Lightbox open={open} onClose={() => setOpen(false)} src={poster.src} alt={poster.alt} />
+    </>
+  );
+}
 
 function ProjectItem({ project, right, wide }) {
   // On wide screens each card slides in from its own side and the date from the other;
@@ -40,11 +60,17 @@ function ProjectItem({ project, right, wide }) {
         <div className="prose mt-4">
           {project.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
         </div>
-        {project.link && (
-          <a className="mt-5 inline-flex items-center gap-1.5 text-sm ac hover:underline underline-offset-4" href={project.link.href} target="_blank" rel="noopener noreferrer">
-            {project.link.label}
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </a>
+        {project.poster && <Poster poster={project.poster} />}
+        {project.links && (
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {project.links.map((l) => (
+              <a key={l.href} className="pill" href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.github && <GithubIcon className="w-4 h-4" />}
+                {l.label}
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         )}
       </motion.div>
     </motion.article>

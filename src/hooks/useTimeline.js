@@ -69,9 +69,10 @@ export function useTimeline() {
         line = base + (lastAtBottom - base) * t;
       }
       scaleY.set(Math.min(1, Math.max(0, (line - rect.top) / rect.height)));
+      // Use layout positions so a dot that is still sliding in is judged where it will land
+      const origin = rect.top - box.top;
       for (const d of dots) {
-        const r = d.getBoundingClientRect();
-        d.classList.toggle('on', r.top + r.height / 2 <= line + 1);
+        d.classList.toggle('on', origin + centerY(d, el) <= line + 1);
       }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };

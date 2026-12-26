@@ -1,8 +1,31 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { Award, BadgeCheck, ChevronDown, Trophy } from 'lucide-react';
 import Reveal, { SectionHeading } from '../components/Reveal.jsx';
-import { profile, resume } from '../data/content.js';
+import { certifications, honors, profile, resume } from '../data/content.js';
+
+/** A card listing honors or certifications: icon, name and who gave it. */
+function AwardCard({ title, headIcon, itemIcon, items, delay = 0 }) {
+  return (
+    <Reveal delay={delay} className="card p-6 sm:p-7">
+      <h2 className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+        <span className="ac">{headIcon}</span>
+        {title}
+      </h2>
+      <ul className="mt-5 space-y-4">
+        {items.map((it) => (
+          <li key={it.name} className="flex gap-3.5">
+            <span className="award-icon shrink-0">{itemIcon}</span>
+            <span>
+              <span className="block font-medium leading-snug">{it.name}</span>
+              <span className="block text-sm muted mt-0.5">{it.issuer}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Reveal>
+  );
+}
 
 function Accordion({ title, rows, columns = false, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -74,6 +97,22 @@ export default function Resume() {
             <Accordion key={section.title} title={section.title} rows={section.rows} columns={section.columns} defaultOpen />
           ))}
         </Reveal>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <AwardCard
+            title="Honors"
+            headIcon={<Trophy className="w-5 h-5" aria-hidden="true" />}
+            itemIcon={<Trophy className="w-4 h-4" aria-hidden="true" />}
+            items={honors}
+          />
+          <AwardCard
+            title="Certifications"
+            headIcon={<BadgeCheck className="w-5 h-5" aria-hidden="true" />}
+            itemIcon={<Award className="w-4 h-4" aria-hidden="true" />}
+            items={certifications}
+            delay={0.08}
+          />
+        </div>
       </div>
     </section>
   );
