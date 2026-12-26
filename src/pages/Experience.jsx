@@ -2,6 +2,19 @@ import Reveal, { SectionHeading } from '../components/Reveal.jsx';
 import { Timeline, TimelineDot } from '../components/Timeline.jsx';
 import { experience, involvement } from '../data/content.js';
 
+/** Small logo tile for the organization; falls back to its initials. */
+function OrgLogo({ logo }) {
+  if (!logo) return null;
+  if (logo.src) {
+    return (
+      <span className={`org-logo${logo.dark ? ' dark' : ''}${logo.full ? ' full' : ''}`}>
+        <img src={logo.src} alt="" />
+      </span>
+    );
+  }
+  return <span className="org-logo letter" aria-hidden="true">{logo.letters}</span>;
+}
+
 function Entry({ job }) {
   const when = job.place ? `${job.date} · ${job.place}` : job.date;
   return (
@@ -12,8 +25,13 @@ function Entry({ job }) {
         {job.place && <p className="text-sm muted">{job.place}</p>}
       </div>
       <p className="md:hidden text-sm font-semibold ac mb-1">{when}</p>
-      <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">{job.title}</h3>
-      {job.subtitle && <p className="text-sm muted mt-0.5">{job.subtitle}</p>}
+      <div className="flex items-start gap-3.5">
+        <OrgLogo logo={job.logo} />
+        <div className="min-w-0">
+          <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">{job.title}</h3>
+          {job.subtitle && <p className="text-sm muted mt-0.5">{job.subtitle}</p>}
+        </div>
+      </div>
       {job.bullets && (
         <ul className="list">
           {job.bullets.map((b) => <li key={b}>{b}</li>)}

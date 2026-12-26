@@ -1,4 +1,4 @@
-import { Code, FileText, GraduationCap, Mail } from 'lucide-react';
+import { Code, FileText, GraduationCap, Mail, MapPin } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
 import { GithubIcon, LinkedinIcon } from '../components/BrandIcons.jsx';
 import { education, openEmail, profile, skills } from '../data/content.js';
@@ -43,8 +43,15 @@ export default function Home() {
           <Reveal as="p" delay={0.1} className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-[#d4d4d8]">
             {profile.bio}
           </Reveal>
-          <Reveal as="p" delay={0.15} className="mt-4 text-sm muted">
-            {profile.location} <span className="mx-2 opacity-50">/</span> {profile.graduation}
+          <Reveal as="p" delay={0.15} className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.95rem] muted">
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="w-4 h-4" aria-hidden="true" />
+              {profile.location}
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <GraduationCap className="w-4 h-4" aria-hidden="true" />
+              {profile.graduation}
+            </span>
           </Reveal>
           <Reveal delay={0.2} className="mt-8 flex flex-wrap gap-3">
             {links.map((l) => (

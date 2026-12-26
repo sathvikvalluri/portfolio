@@ -70,8 +70,16 @@ a.u:hover { color: var(--ac); }
 .purdue-mark img { width: 100%; height: auto; }
 
 /* Photo: rounded square with a thin aurora-gradient border */
-.photo-frame { padding: 2px; border-radius: 28px; background: linear-gradient(135deg, var(--ac2), var(--ac) 55%, #8a6ee0); }
-.photo-frame img { border-radius: 26px; }
+.photo-frame { border-radius: 28px; overflow: hidden; border: 1px solid var(--line); }
+.photo-frame img { border-radius: 27px; }
+/* Logo tile beside each experience entry */
+.org-logo { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0;
+  background: #fff; border: 1px solid var(--line); overflow: hidden; padding: 6px; }
+.org-logo img { width: 100%; height: 100%; object-fit: contain; }
+.org-logo.full { padding: 0; background: #54b948; border-color: transparent; }
+.org-logo.full img { object-fit: cover; }
+.org-logo.dark { background: #1c1c1e; border-color: rgba(207,185,145,.35); }
+.org-logo.letter { background: var(--card); color: var(--ac); font-weight: 700; font-size: .95rem; letter-spacing: .02em; }
 
 .chip { display: inline-block; font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: #d4d4d8; }
 .award-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--ac);

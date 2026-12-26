@@ -86,6 +86,7 @@ export const projects = [
 export const experience = [
   {
     title: 'Data Engineer Intern, TD Bank',
+    logo: { src: '/logos/td.svg', full: true },
     date: 'May – Aug 2026',
     place: 'Mount Laurel, NJ',
     bullets: [
@@ -98,6 +99,7 @@ export const experience = [
   },
   {
     title: 'Lead Undergraduate Teaching Assistant, Purdue ECE',
+    logo: { src: '/purdue-p.svg', dark: true },
     subtitle: 'ECE 20875',
     date: 'Aug 2025 – Present',
     place: 'West Lafayette, IN',
@@ -108,6 +110,7 @@ export const experience = [
   },
   {
     title: 'Research Assistant, Purdue ECE',
+    logo: { src: '/purdue-p.svg', dark: true },
     date: 'Aug 2025 – May 2026',
     place: 'West Lafayette, IN',
     bullets: [
@@ -118,6 +121,7 @@ export const experience = [
   },
   {
     title: 'Backend & Algorithm Engineer, SEARCH',
+    logo: { letters: 'S' },
     subtitle: 'Space & Earth Analogs Research Chapter of Purdue',
     date: 'Aug 2024 – Present',
     place: 'West Lafayette, IN',
@@ -134,6 +138,7 @@ export const experience = [
   },
   {
     title: 'Software Engineer Intern, Wabash National',
+    logo: { src: '/logos/wabash-w.png' },
     date: 'Aug 2024 – May 2025',
     place: 'West Lafayette, IN',
     bullets: [
@@ -148,6 +153,7 @@ export const experience = [
 export const involvement = [
   {
     title: 'Chair of Website Development',
+    logo: { src: '/purdue-p.svg', dark: true },
     subtitle: 'Purdue ECE Student Society',
     date: 'Jan 2025 – Present',
     bullets: [
@@ -158,6 +164,7 @@ export const involvement = [
   },
   {
     title: 'Business Analyst',
+    logo: { letters: 'CYC' },
     subtitle: 'Consult Your Community, Purdue Chapter',
     date: 'Jan – May 2025',
     bullets: [
@@ -168,6 +175,7 @@ export const involvement = [
   },
   {
     title: 'Undergraduate Teaching Assistant, ENGR 131',
+    logo: { src: '/purdue-p.svg', dark: true },
     subtitle: 'Purdue College of Engineering',
     date: 'Aug – Dec 2024',
     place: 'West Lafayette, IN',
@@ -179,6 +187,7 @@ export const involvement = [
   },
   {
     title: 'Boiler Gold Rush Team Leader',
+    logo: { src: '/purdue-p.svg', dark: true },
     subtitle: 'Purdue University',
     date: 'Mar – Aug 2024',
     place: 'West Lafayette, IN',
