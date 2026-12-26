@@ -28,20 +28,20 @@ export const projects = [
   {
     title: 'ReleaseGate',
     date: 'Fall 2026',
-    stack: 'Python · FastAPI · SQLite · Docker',
+    stack: 'Python · FastAPI · SQLite · Docker · GitHub Actions · GCP',
     links: [{ href: 'https://github.com/sanjayriram44/ReleaseGate', label: 'Code on GitHub', github: true }],
     paragraphs: [
-      'A REST API that takes in CycloneDX software bills of materials, finds which releases are affected by a given CVE, and keeps track of EU Cyber Resilience Act reporting deadlines.',
-      "I wrote over 190 unit, contract, and acceptance tests with pytest, kept the code under strict mypy typing and ruff linting, and built a test-runner service that checks any team's API against a shared OpenAPI contract. It's containerized with Docker.",
+      'A team project with four teammates: a FastAPI service that takes in CycloneDX software bills of materials, finds which releases are affected by a given CVE, and tracks EU Cyber Resilience Act reporting deadlines, all against an OpenAPI contract shared with a partner team.',
+      "I worked on the cross-team tester, which runs the shared acceptance checks over HTTP against any team's system. In the final runs, ours passed 114 of 114 checks against the partner team's system, and theirs passed 394 of 395 against ours. I also added per-session line coverage using Python 3.12's sys.monitoring, and helped automate releases with post-deploy checks, tag-based rollback, nightly backups, and CI that publishes commit-tagged Docker images for a 546-test suite.",
     ],
   },
   {
     title: 'RoomSense',
     date: 'Fall 2026',
-    stack: 'Python · scikit-learn · Streamlit',
+    stack: 'Python · scikit-learn · pandas · Streamlit',
     paragraphs: [
       'My project for ECE 57000 (Artificial Intelligence). RoomSense learns, room by room, whether someone is present from ordinary light, CO₂, sound, and motion sensors, then simulates what a lighting and ventilation control driven by it would do. It comes as a Streamlit app and a command-line report, and it only uses recorded data.',
-      'I locked every setting with data checksums before scoring, then tested it on 11 public rooms it had never seen. Compared with a light-level rule, it wasted less empty-room time in 8 of them and cut the minutes people were left in the dark by 64% across all rooms.',
+      'I locked every setting with data checksums before scoring, then tested it on 11 public rooms it had never seen, in five buildings across four countries. Compared with a light-level rule, it cut simulated empty-room on-time by 76% and the minutes people were left in the dark by 64%.',
     ],
     links: [
       {
@@ -60,7 +60,7 @@ export const projects = [
       'The screen is driven over SPI, the joystick is read through the ADC, and a PWM-driven buzzer beeps when you hit a wall and plays a tone when you win. Mazes are generated with recursive backtracking, so every maze is solvable and the size can be changed. High scores and preset mazes are saved to an SD card over SPI.',
     ],
     poster: { src: '/maze-on-chip-poster.webp', alt: 'Maze-on-Chip project poster for ECE 362, Team 78' },
-    links: [{ href: 'https://github.com/oskyperson/362_Project', label: 'Code on GitHub', github: true }],
+    links: [{ href: 'https://github.com/sathvikvalluri/Maze-On-Chip', label: 'Code on GitHub', github: true }],
   },
   {
     title: 'Audio Equalizer',
@@ -180,9 +180,9 @@ export const involvement = [
 ];
 
 export const skills = [
-  { label: 'Languages', text: 'Python, Java, C++, C, SQL, Swift, R, JavaScript, HTML/CSS, SystemVerilog' },
-  { label: 'Frameworks & tools', text: 'Flask, FastAPI, React, SwiftUI, pandas, scikit-learn, pytest, Git, Docker, Linux, Azure DevOps' },
-  { label: 'Cloud & AI', text: 'AWS (Lambda, API Gateway, DynamoDB), Azure (Cosmos DB), PostgreSQL, OpenAI API, RAG, LLM agents, LSTM' },
+  { label: 'Languages', text: 'Python, Java, C++, C, Kotlin, Swift, SQL, JavaScript, R, HTML/CSS, SystemVerilog' },
+  { label: 'Frameworks & tools', text: 'FastAPI, Flask, React, SwiftUI, Jetpack Compose, pandas, scikit-learn, pytest, mypy, ruff, Git, GitHub Actions, Docker, Linux, Azure DevOps' },
+  { label: 'Cloud & AI', text: 'GCP, AWS, Azure, DynamoDB, Azure Cosmos DB, PostgreSQL, SQLite, OpenAI API, RAG, LLM agents, LSTM' },
   { label: 'Hardware', text: 'FPGA, Arduino, MATLAB, LTspice' },
 ];
 
